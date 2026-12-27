@@ -39,6 +39,7 @@ namespace YTWin_RichPresence {
         public bool IsConfirmedYouTube { get; set; }   // a window title, the extension or a successful lookup confirmed this is YouTube
         public bool IsPaused { get; set; } = true;
         public double? CurrentTime { get; set; }        // seconds
+        public DateTime PositionReadUtc { get; set; } = DateTime.UtcNow;   // when the play/pause state and CurrentTime were read from the browser
         public int? DurationSeconds { get; set; }
         public DateTime? PlaybackStart { get; set; }    // UTC
         public DateTime? PlaybackEnd { get; set; }      // UTC
@@ -94,6 +95,7 @@ namespace YTWin_RichPresence {
         public void UpdatePlaybackFrom(YouTubeMediaInfo other) {
             IsPaused = other.IsPaused;
             CurrentTime = other.CurrentTime;
+            PositionReadUtc = other.PositionReadUtc;
             // keep the timestamps stable while playback simply continues; only follow real jumps (seeks)
             if (PlaybackStart != null && other.PlaybackStart != null && Math.Abs((other.PlaybackStart.Value - PlaybackStart.Value).TotalSeconds) < 3) {
                 if (other.PlaybackEnd != null) {

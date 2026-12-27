@@ -418,4 +418,31 @@
   <data name="Taskbar_Exit_Title" xml:space="preserve">
     <value>終了</value>
   </data>
+  <data name="Settings_Webhook_SectionTitle" xml:space="preserve">
+    <value>Webhook</value>
+  </data>
+  <data name="Settings_Webhook_Description" xml:space="preserve">
+    <value>YouTube Music で再生中の曲を Web サービスに通知して、自分のページに表示できるようにします。送る内容はスクロブルの設定に従います（音楽と判定された動画のみ。音楽ではない動画のスクロブルを有効にすると、ほかの動画も送ります）。</value>
+  </data>
+  <data name="Settings_Webhook_Folita_SectionTitle" xml:space="preserve">
+    <value>folita（Webhook）</value>
+  </data>
+  <data name="Settings_Webhook_Url" xml:space="preserve">
+    <value>URL</value>
+  </data>
+  <data name="Settings_Webhook_Token" xml:space="preserve">
+    <value>トークン</value>
+  </data>
+  <data name="Settings_Webhook_Save" xml:space="preserve">
+    <value>保存してテスト</value>
+  </data>
+  <data name="Message_Webhook_Title" xml:space="preserve">
+    <value>Webhook</value>
+  </data>
+  <data name="Message_Webhook_Success" xml:space="preserve">
+    <value>通知を送信できました。</value>
+  </data>
+  <data name="Message_Webhook_Fail" xml:space="preserve">
+    <value>通知を送信できませんでした（{0}）。URL とトークンを確認してください。</value>
+  </data>
 </root>

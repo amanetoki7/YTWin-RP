@@ -38,6 +38,7 @@ namespace YTWin_RichPresence {
 
             Image_GitHub.Source = new BitmapImage(new Uri(imagePath, UriKind.Relative));
             LastfmPassword.Password = GetLastFMPassword();
+            WebhookToken.Password = FolitaWebhookClient.ReadToken();
             TextBox_ExtensionPort.Text = Properties.Settings.Default.ExtensionBridgePort.ToString();
             // the Discord applications are built into the app; the ID fields only exist for builds without them
             Card_DiscordClientId.Visibility = string.IsNullOrWhiteSpace(Constants.DefaultDiscordClientID) ? Visibility.Visible : Visibility.Collapsed;
@@ -387,6 +388,42 @@ namespace YTWin_RichPresence {
             }
         }
 
+        // ------------------------------------------------------------------
+        //  Webhook
+        // ------------------------------------------------------------------
+
+        private void CheckBox_WebhookEnable_Click(object sender, RoutedEventArgs e) {
+            SaveSettings();
+            CurrentApp.UpdateWebhookEnabled();
+        }
+
+        private async void SaveWebhookCreds_Click(object sender, RoutedEventArgs e) {
+            // The token goes to the Credential Manager (like the Last.fm password); the URL is stored in Settings
+            try {
+                FolitaWebhookClient.WriteToken(WebhookToken.Password);
+            } catch (Exception ex) {
+                Trace.WriteLine(ex.Message);
+                Trace.WriteLine(ex.StackTrace);
+            }
+            SaveSettings();
+            CurrentApp.UpdateWebhookCreds();
+
+            if (Properties.Settings.Default.WebhookEnable) {
+                // Sends the current playback state once, to see whether the URL and the token are accepted
+                var result = await CurrentApp.TestWebhook();
+                await new MessageBox {
+                    Title = Localisation.Message_Webhook_Title,
+                    Content = result.Ok
+                        ? Localisation.Message_Webhook_Success
+                        : string.Format(Localisation.Message_Webhook_Fail, result.Detail),
+                    IsPrimaryButtonEnabled = false,
+                    IsSecondaryButtonEnabled = false,
+                    Owner = this,
+                    WindowStartupLocation = WindowStartupLocation.CenterOwner,
+                }.ShowDialogAsync();
+            }
+        }
+
         public static string GetLastFMPassword() {
             var cred = CredentialManager.ReadCredential(applicationName: Constants.LastFMCredentialTargetName);
             return cred?.Password ?? String.Empty;
@@ -454,5 +491,7 @@ namespace YTWin_RichPresence {
         private void NavItemDiscord_Click(object sender, RoutedEventArgs e) => ScrollTo(SectionTitleDiscord);
 
         private void NavItemScrobbling_Click(object sender, RoutedEventArgs e) => ScrollTo(SectionTitleScrobbling);
+
+        private void NavItemWebhook_Click(object sender, RoutedEventArgs e) => ScrollTo(SectionTitleWebhook);
     }
 }

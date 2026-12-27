@@ -478,4 +478,31 @@
   <data name="Taskbar_Exit_Title" xml:space="preserve">
     <value>Exit</value>
   </data>
+  <data name="Settings_Webhook_SectionTitle" xml:space="preserve">
+    <value>Webhook</value>
+  </data>
+  <data name="Settings_Webhook_Description" xml:space="preserve">
+    <value>Notifies a web service of what you are playing on YouTube Music, so that it can show the song on your page. What is sent follows the scrobbling settings: only videos detected as music, unless scrobbling of other videos is enabled.</value>
+  </data>
+  <data name="Settings_Webhook_Folita_SectionTitle" xml:space="preserve">
+    <value>folita (Webhook)</value>
+  </data>
+  <data name="Settings_Webhook_Url" xml:space="preserve">
+    <value>URL</value>
+  </data>
+  <data name="Settings_Webhook_Token" xml:space="preserve">
+    <value>Token</value>
+  </data>
+  <data name="Settings_Webhook_Save" xml:space="preserve">
+    <value>Save and test</value>
+  </data>
+  <data name="Message_Webhook_Title" xml:space="preserve">
+    <value>Webhook</value>
+  </data>
+  <data name="Message_Webhook_Success" xml:space="preserve">
+    <value>The notification was delivered.</value>
+  </data>
+  <data name="Message_Webhook_Fail" xml:space="preserve">
+    <value>The notification could not be delivered ({0}). Please check the URL and the token.</value>
+  </data>
 </root>

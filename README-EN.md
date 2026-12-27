@@ -48,6 +48,35 @@ You need your own API key and secret from https://www.last.fm/api ("Get an API A
 ### ListenBrainz
 Enter your user token in the settings.
 
+## Webhook (folita)
+YTWin-RP can notify [folita](https://folita.me) of what you are playing, so that your page shows it as "Now Playing".
+
+1. On folita, open Integrations › "YouTube Music で聴いている曲" and issue a push token (it is shown only once, right after it is issued).
+2. In the YTWin-RP settings, open Webhook › "folita (Webhook)", switch it on, enter the URL (default: `https://folita.me/api/music_push`) and the token, and press "Save and test". "The notification was delivered." means it works.
+
+What is sent is the same as what is scrobbled: only items detected as music, or every video if "Also scrobble videos that are not music" is enabled. A notification goes out right away when the item, the play/pause state or the position changes, every 5 seconds while playing, every 30 seconds while paused, and once more when playback ends or the app exits. The token is stored in the Windows Credential Manager and is only ever sent to the configured URL (`https://` only; redirects are not followed).
+
+<details>
+<summary>Request format</summary>
+
+```
+POST {URL}
+Authorization: Bearer {token}
+Content-Type: application/json
+
+{
+  "event": "playing" | "paused" | "stopped",
+  "source": "youtube_music" | "youtube",
+  "track": { "id": "video ID", "key": "stays the same while the same item plays", "title": "…", "artist": "…", "album": "…",
+             "artists": ["…"], "durationMs": 261000, "image": "https://…", "artistUrl": "https://www.youtube.com/channel/…" },
+  "positionMs": 13000,
+  "ageMs": 120,
+  "client": "YTWin-RP/26.12.28"
+}
+```
+With `stopped`, only `event` and `client` are sent. `ageMs` is the time between reading the position and sending the request.
+</details>
+
 ## Building
 ```
 dotnet build YTWin-RichPresence.sln -c Release

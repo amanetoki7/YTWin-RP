@@ -31,6 +31,7 @@ namespace YTWin_RichPresence {
         private readonly YouTubeDiscordClient discordClient;
         private readonly LastFmScrobbler lastFmScrobblerClient;
         private readonly ListenBrainzScrobbler listenBrainzScrobblerClient;
+        private readonly FolitaWebhookClient webhookClient;
 
         internal static string NormalizeLanguageCode(string? languageCode) {
             return languageCode?.Trim() switch {
@@ -134,6 +135,9 @@ namespace YTWin_RichPresence {
                 _ = listenBrainzScrobblerClient.init(listenBrainzCredentials);
             }
 
+            // webhook (folita)
+            webhookClient = new FolitaWebhookClient(logger);
+
             // YouTube lookups
             innerTube = new InnerTubeClient(logger);
             ApplyInnerTubeLocale();
@@ -168,6 +172,13 @@ namespace YTWin_RichPresence {
 
         private void OnPlaybackRefresh(YouTubeMediaInfo? info) {
             var settings = YTWin_RichPresence.Properties.Settings.Default;
+
+            // Webhook update (every state is reported: playing, paused, and nothing playing; it has its own rules for what is sent)
+            try {
+                webhookClient.Update(info);
+            } catch (Exception ex) {
+                logger?.Log($"[Webhook] {ex}");
+            }
 
             var kindAllowed = info != null && (info.IsMusic ? settings.ShowMusic : settings.ShowVideos);
             var show = info != null
@@ -231,6 +242,7 @@ namespace YTWin_RichPresence {
             extensionBridge.Dispose();
             mediaSessionReader.Dispose();
             discordClient.Disable();
+            webhookClient.Stop();
             logger?.Log("Application finished");
         }
 
@@ -312,6 +324,19 @@ namespace YTWin_RichPresence {
 
         internal async Task<bool> UpdateListenBrainzCreds() {
             return await listenBrainzScrobblerClient.UpdateCredsAsync(listenBrainzCredentials);
+        }
+
+        internal void UpdateWebhookCreds() {
+            webhookClient.ReloadCredentials();
+        }
+
+        internal Task<FolitaWebhookClient.Result> TestWebhook() {
+            return webhookClient.TestAsync();
+        }
+
+        /// <summary>The webhook was switched on or off: report the current state now instead of at the next timer tick.</summary>
+        internal void UpdateWebhookEnabled() {
+            tracker.RequestRefresh();
         }
 
         internal void ClearLookupCache() {

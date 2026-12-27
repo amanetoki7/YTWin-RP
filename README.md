@@ -48,6 +48,35 @@ https://www.last.fm/api の「Get an API Account」で API Key と API Secret �
 ### ListenBrainz
 設定にユーザートークンを入力してください。
 
+## Webhook（folita）
+再生している曲を [folita](https://folita.me) に通知して、自分のページの「いま聴いている曲」（Now Playing）に表示できます。
+
+1. folita の「連携」›「YouTube Music で聴いている曲」でプッシュ用トークンを発行します（表示されるのは発行直後の 1 回だけです）。
+2. YTWin-RP の設定 ›「Webhook」›「folita（Webhook）」を有効にし、URL（既定は `https://folita.me/api/music_push`）とトークンを入力して「保存してテスト」を押します。「通知を送信できました。」と出れば設定完了です。
+
+送るものはスクロブルと同じです（音楽と判定されたものだけ。「音楽ではない動画もスクロブルする」を有効にすると、ほかの動画も送ります）。曲・再生／一時停止・再生位置が変わったときはすぐに、再生中は 5 秒ごと、一時停止中は 30 秒ごとに通知し、再生が終わったとき・アプリを終了したときに終了を通知します。トークンは Windows 資格情報マネージャーに保存され、設定した URL 以外には送りません（`https://` のみ。リダイレクトには従いません）。
+
+<details>
+<summary>通知の形式</summary>
+
+```
+POST {URL}
+Authorization: Bearer {トークン}
+Content-Type: application/json
+
+{
+  "event": "playing" | "paused" | "stopped",
+  "source": "youtube_music" | "youtube",
+  "track": { "id": "動画 ID", "key": "同じ再生のあいだ変わらない文字列", "title": "…", "artist": "…", "album": "…",
+             "artists": ["…"], "durationMs": 261000, "image": "https://…", "artistUrl": "https://www.youtube.com/channel/…" },
+  "positionMs": 13000,
+  "ageMs": 120,
+  "client": "YTWin-RP/26.12.28"
+}
+```
+`stopped` のときは `event` と `client` だけを送ります。`ageMs` は再生位置を読み取ってから送信するまでの時間です。
+</details>
+
 ## ビルド
 ```
 dotnet build YTWin-RichPresence.sln -c Release

@@ -35,6 +35,7 @@ namespace YTWin_RichPresence {
         public static string ApplicationStylisedName        = "YTWin-RichPresence";
         public static string LastFMCredentialTargetName     = "YTWin-RP Last FM Password";
         public static int    LastFMTimeBeforeScrobbling     = 20;    // seconds
+        public static string WebhookCredentialTargetName    = "YTWin-RP Webhook Token";
         public static string GithubReleasesApiUrl           = "https://api.github.com/repos/amanetoki7/YTWin-RP/releases/latest";
         public static string GithubReleasesUrl              = "https://github.com/amanetoki7/YTWin-RP/releases";
         public static string GithubRepoUrl                  = "https://github.com/amanetoki7/YTWin-RP/";

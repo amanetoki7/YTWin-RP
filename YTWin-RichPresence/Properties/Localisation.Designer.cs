@@ -251,6 +251,30 @@ namespace YTWin_RichPresence.Properties {
             }
         }        
         /// <summary>
+        ///   Looks up a localized string similar to The notification could not be delivered ({0}). Please check the URL and the toke [rest of string was truncated]";..
+        /// </summary>
+        public static string Message_Webhook_Fail {
+            get {
+                return ResourceManager.GetString("Message_Webhook_Fail", resourceCulture);
+            }
+        }        
+        /// <summary>
+        ///   Looks up a localized string similar to The notification was delivered..
+        /// </summary>
+        public static string Message_Webhook_Success {
+            get {
+                return ResourceManager.GetString("Message_Webhook_Success", resourceCulture);
+            }
+        }        
+        /// <summary>
+        ///   Looks up a localized string similar to Webhook.
+        /// </summary>
+        public static string Message_Webhook_Title {
+            get {
+                return ResourceManager.GetString("Message_Webhook_Title", resourceCulture);
+            }
+        }        
+        /// <summary>
         ///   Looks up a localized string similar to Yes.
         /// </summary>
         public static string Message_Yes {
@@ -1000,6 +1024,54 @@ namespace YTWin_RichPresence.Properties {
         public static string Settings_Title {
             get {
                 return ResourceManager.GetString("Settings_Title", resourceCulture);
+            }
+        }        
+        /// <summary>
+        ///   Looks up a localized string similar to Notifies a web service of what you are playing on YouTube Music, so that it can  [rest of string was truncated]";..
+        /// </summary>
+        public static string Settings_Webhook_Description {
+            get {
+                return ResourceManager.GetString("Settings_Webhook_Description", resourceCulture);
+            }
+        }        
+        /// <summary>
+        ///   Looks up a localized string similar to folita (Webhook).
+        /// </summary>
+        public static string Settings_Webhook_Folita_SectionTitle {
+            get {
+                return ResourceManager.GetString("Settings_Webhook_Folita_SectionTitle", resourceCulture);
+            }
+        }        
+        /// <summary>
+        ///   Looks up a localized string similar to Save and test.
+        /// </summary>
+        public static string Settings_Webhook_Save {
+            get {
+                return ResourceManager.GetString("Settings_Webhook_Save", resourceCulture);
+            }
+        }        
+        /// <summary>
+        ///   Looks up a localized string similar to Webhook.
+        /// </summary>
+        public static string Settings_Webhook_SectionTitle {
+            get {
+                return ResourceManager.GetString("Settings_Webhook_SectionTitle", resourceCulture);
+            }
+        }        
+        /// <summary>
+        ///   Looks up a localized string similar to Token.
+        /// </summary>
+        public static string Settings_Webhook_Token {
+            get {
+                return ResourceManager.GetString("Settings_Webhook_Token", resourceCulture);
+            }
+        }        
+        /// <summary>
+        ///   Looks up a localized string similar to URL.
+        /// </summary>
+        public static string Settings_Webhook_Url {
+            get {
+                return ResourceManager.GetString("Settings_Webhook_Url", resourceCulture);
             }
         }        
         /// <summary>

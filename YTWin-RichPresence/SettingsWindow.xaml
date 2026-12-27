@@ -56,6 +56,11 @@
                         Content="{x:Static properties:Localisation.Settings_Scrobbling_SectionTitleShort}"
                         Icon="{ui:SymbolIcon Headphones20}"
                         Click="NavItemScrobbling_Click"/>
+                    <ui:NavigationViewItem
+                        x:Name="NavItemWebhook"
+                        Content="{x:Static properties:Localisation.Settings_Webhook_SectionTitle}"
+                        Icon="{ui:SymbolIcon Send24}"
+                        Click="NavItemWebhook_Click"/>
                 </ui:NavigationView.MenuItems>
                 <ui:NavigationView.ContentOverlay>
                     <Border>
@@ -467,6 +472,52 @@
                                             IsEnabled="{Binding IsChecked, ElementName=CheckBox_ListenBrainzEnable}"
                                             Content="{x:Static properties:Localisation.Settings_Scrobbling_LastFM_SaveCredentials}"
                                             Click="SaveListenBrainzCreds_Click"/>
+                                    </StackPanel>
+                                </ui:Card>
+
+                                <!-- ============================ Webhook ============================ -->
+                                <TextBlock
+                                    x:Name="SectionTitleWebhook"
+                                    Padding="0 15 0 5" Margin="0 20 0 7" FontWeight="Bold" FontSize="18"
+                                    Text="{x:Static properties:Localisation.Settings_Webhook_SectionTitle}"/>
+                                <TextBlock
+                                    Margin="0 0 0 10" FontSize="12" TextWrapping="Wrap"
+                                    Text="{x:Static properties:Localisation.Settings_Webhook_Description}"/>
+
+                                <!-- Webhook settings: folita -->
+                                <ui:Card Margin="0 5 0 5">
+                                    <StackPanel>
+                                        <DockPanel Margin="0 0 0 10">
+                                            <TextBlock
+                                                FontSize="16" FontWeight="SemiBold"
+                                                Text="{x:Static properties:Localisation.Settings_Webhook_Folita_SectionTitle}"/>
+                                            <StackPanel HorizontalAlignment="Right">
+                                                <ui:ToggleSwitch
+                                                    x:Name="CheckBox_WebhookEnable" VerticalAlignment="Center" Margin="0 2 0 10"
+                                                    IsChecked="{Binding Source={x:Static properties:Settings.Default}, Path=WebhookEnable, Mode=TwoWay}"
+                                                    Click="CheckBox_WebhookEnable_Click"/>
+                                            </StackPanel>
+                                        </DockPanel>
+                                        <TextBlock
+                                            VerticalAlignment="Center"
+                                            Text="{x:Static properties:Localisation.Settings_Webhook_Url}"/>
+                                        <TextBox
+                                            x:Name="WebhookUrl" Margin="0 7 0 10" FontFamily="Cascadia Mono" MaxLines="1"
+                                            IsEnabled="{Binding IsChecked, ElementName=CheckBox_WebhookEnable}"
+                                            Text="{Binding Source={x:Static properties:Settings.Default}, Path=WebhookUrl, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+
+                                        <TextBlock
+                                            VerticalAlignment="Center"
+                                            Text="{x:Static properties:Localisation.Settings_Webhook_Token}"/>
+                                        <PasswordBox
+                                            x:Name="WebhookToken" Margin="0 7 0 10" VerticalAlignment="Center"
+                                            PasswordChar="●"
+                                            IsEnabled="{Binding IsChecked, ElementName=CheckBox_WebhookEnable}"/>
+
+                                        <Button x:Name="SaveWebhookCreds" Margin="0 7 0 0" VerticalAlignment="Center" HorizontalAlignment="Right"
+                                            IsEnabled="{Binding IsChecked, ElementName=CheckBox_WebhookEnable}"
+                                            Content="{x:Static properties:Localisation.Settings_Webhook_Save}"
+                                            Click="SaveWebhookCreds_Click"/>
                                     </StackPanel>
                                 </ui:Card>
                             </StackPanel>
